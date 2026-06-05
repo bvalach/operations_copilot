@@ -11,7 +11,7 @@ el golden set.
 
 Un conjunto de **casos sintéticos** (email de entrada) con su **salida esperada**
 anotada a mano. El harness ejecuta el pipeline sobre cada caso y compara. El
-prototipo actual incluye 8 casos; el objetivo de portfolio es ampliarlo hasta
+prototipo actual incluye 9 casos; el objetivo de portfolio es ampliarlo hasta
 unos 15-20 casos que cubran todos los caminos relevantes.
 
 ```
@@ -25,6 +25,7 @@ data/synthetic/golden/
 │   ├── materiales_multiples_ambiguo.txt
 │   ├── leche_cadena_frio_retraso_corto.txt
 │   ├── nata_proveedor_alternativo_coste.txt
+│   ├── nata_retraso_corto_stock_bajo.txt
 │   └── ...
 └── expected/
     ├── yogur_fermento_retraso_critico.json
@@ -108,7 +109,7 @@ El golden set se diseña para cubrir los **caminos**, no solo el caso feliz:
 | Retraso largo pero SKU no en MPS | cubierto: falso positivo de criticidad evitado |
 | Proveedor con alternativo más caro | cubierto: alternativa de catálogo y sobrecoste trazado |
 | Email ambiguo / dos materiales | cubierto: bloqueo por ambigüedad en schema de un material |
-| Material crítico con retraso corto y stock bajo | pendiente: camino específico adicional |
+| Material crítico con retraso corto y stock bajo | cubierto: criticidad por material y stock, no sólo por horas |
 | Cadena de frío afectada | cubierto: flag `cold_chain_sensitive` trazado |
 | Extract válido pero regla YAML inválida | cubierto en tests de configuración, no como caso de email |
 

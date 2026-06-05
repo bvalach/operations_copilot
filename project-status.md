@@ -29,7 +29,7 @@ generados.
 ## Estado funcional
 
 - `Supplier Delay Triage`: funcional como módulo de referencia.
-- Evaluación golden set: funcional con 8 casos sintéticos.
+- Evaluación golden set: funcional con 9 casos sintéticos.
 - CLI `evaluate`: funcional.
 - CLI `triage`: funcional para casos bajo `data/synthetic/golden/cases/` con
   fixture esperado correspondiente.
@@ -71,10 +71,10 @@ generados.
 
 6. Golden set ampliado
 
-   El golden set pasó de 3 a 8 casos. Ahora cubre retraso largo sin MPS,
+   El golden set pasó de 3 a 9 casos. Ahora cubre retraso largo sin MPS,
    material desconocido, múltiples materiales ambiguos, cadena de frío,
-   proveedor alternativo con sobrecoste, caso crítico completo, caso leve y
-   falta de información.
+   proveedor alternativo con sobrecoste, material crítico con retraso corto y
+   stock bajo, caso crítico completo, caso leve y falta de información.
 
 7. Pruebas de capas Claude sin red
 
@@ -107,14 +107,14 @@ Comandos ejecutados correctamente:
 Resultado:
 
 - Tests: 47 passed.
-- Golden set: 8/8 casos passed.
+- Golden set: 9/9 casos passed.
 - CLI de triaje: genera JSON completo con contexto, decisión, trazabilidad y
   borradores mock.
 - Compilación Python: sin errores de sintaxis en `core`, `cli` y `tests`.
 
 ## Riesgos y pendientes
 
-- Ampliar de 8 a 15-20 casos para alcanzar el objetivo cuantitativo completo del
+- Ampliar de 9 a 15-20 casos para alcanzar el objetivo cuantitativo completo del
   portfolio.
 - Añadir una ruta `--live` explícita si se quiere validar el extractor contra un
   LLM real puntualmente.

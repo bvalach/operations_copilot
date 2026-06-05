@@ -1,0 +1,49 @@
+{
+  "case": "nata_retraso_corto_stock_bajo",
+  "description": "Short delay on critical material with stock below safety. Criticality and stock risk should drive high severity even without a long delay.",
+
+  "extract": {
+    "supplier_id": null,
+    "supplier_name_raw": "Lácteos Industriales del Norte",
+    "material": null,
+    "material_raw": "nata líquida a granel",
+    "delay_hours": 6,
+    "reason": "ajuste en la carga",
+    "affected_skus": [],
+    "alternative_mentioned": false,
+    "alternative_cost_premium_pct": null,
+    "source_excerpt": "nata líquida a granel tendrá 6h de retraso"
+  },
+
+  "expected_triage": {
+    "incident_type": "supply_delay",
+    "affected_area": "production_planning",
+    "severity": "high",
+    "recommended_action": "expedite_or_reschedule",
+    "human_approval_required": true,
+    "fired_rules": [
+      "R_STOCK_BELOW_SAFETY",
+      "R_MATERIAL_CRITICAL",
+      "R_COLD_CHAIN_MATERIAL",
+      "R_ALTERNATIVE_AVAILABLE"
+    ],
+    "active_flags": [
+      "stock_at_risk",
+      "material_critical",
+      "cold_chain_sensitive",
+      "alternative_available"
+    ],
+    "matched_decision_row": 3,
+    "needs_more_info": false
+  },
+
+  "expected_context": {
+    "supplier_id": "SUP-NATA-01",
+    "material": "nata_liquida",
+    "stock_days_remaining": 1.0,
+    "any_affected_sku_in_mps": false,
+    "alternative_supplier_available": true,
+    "alternative_cost_premium_pct": 8,
+    "is_valid": true
+  }
+}

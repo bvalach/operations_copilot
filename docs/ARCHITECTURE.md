@@ -219,7 +219,7 @@ implementarla.
 | **D1** | Entrega actual: core desacoplado + CLI (tests/golden); TUI diferida | cerrada |
 | **D2** | LLM: Claude con tool use; abstracción `Extractor` mockeable | cerrada |
 | **D3** | Reglas: YAML declarativo versionado, con ID en `fired_rules` | cerrada |
-| **D4** | Golden set objetivo ~15-20 casos; prototipo actual con 8 casos y evaluación reproducible | cerrada |
+| **D4** | Golden set objetivo ~15-20 casos; prototipo actual con 9 casos y evaluación reproducible | cerrada |
 | **D5** | Portfolio: posicionamiento como auditable AI operations triage | cerrada |
 | **D6** | System prompt del agente operativo documentado fuera de `AGENTS.MD` | cerrada |
 | **DOM** | Dominio: **Lácteos Valdeleche** (cooperativa láctea ficticia) | cerrada |
