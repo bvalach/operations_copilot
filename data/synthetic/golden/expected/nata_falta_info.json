@@ -1,0 +1,38 @@
+{
+  "case": "nata_falta_info",
+  "description": "Missing info: no delay hours specified, should trigger needs_more_info",
+
+  "extract": {
+    "supplier_id": null,
+    "supplier_name_raw": "Lácteos Industriales del Norte",
+    "material": null,
+    "material_raw": "nata líquida",
+    "delay_hours": 0,
+    "reason": "problema no especificado",
+    "affected_skus": [],
+    "alternative_mentioned": false,
+    "alternative_cost_premium_pct": null,
+    "source_excerpt": ""
+  },
+
+  "expected_triage": {
+    "incident_type": "supply_delay",
+    "affected_area": "procurement",
+    "severity": "low",
+    "recommended_action": "monitor",
+    "human_approval_required": true,
+    "fired_rules": [],
+    "active_flags": [],
+    "matched_decision_row": -1,
+    "needs_more_info": true
+  },
+
+  "expected_context": {
+    "supplier_id": "SUP-NATA-01",
+    "material": "nata_liquida",
+    "stock_days_remaining": 1.0,
+    "any_affected_sku_in_mps": false,
+    "alternative_supplier_available": true,
+    "is_valid": false
+  }
+}

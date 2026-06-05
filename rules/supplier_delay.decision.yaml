@@ -1,0 +1,109 @@
+# Supplier Delay Triage — Decision Table
+# Lácteos Valdeleche (ficticio)
+#
+# Rows are evaluated top-to-bottom. First match wins.
+# More specific rows (more flags) must come before general ones.
+
+meta:
+  module: supplier_delay
+  version: 1
+
+decision_table:
+  # Critical: delay + stock at risk + production impact + material critical
+  - when_flags: [delay_significant, stock_at_risk, production_impact, material_critical]
+    severity: high
+    recommended_action: evaluate_alternative_supplier
+    route: production_planning
+    human_approval_required: true
+    rationale:
+      - "Delay exceeds 24h window"
+      - "Stock below safety threshold"
+      - "Affected SKU is in the master production schedule"
+      - "Material is critical for production"
+
+  # Critical: stock critical + production impact (regardless of delay length)
+  - when_flags: [stock_critical, production_impact]
+    severity: high
+    recommended_action: expedite_or_reschedule
+    route: production_planning
+    human_approval_required: true
+    rationale:
+      - "Stock critically low (less than half a day)"
+      - "Affected SKU is in the master production schedule"
+
+  # High: delay + stock at risk + production impact
+  - when_flags: [delay_significant, stock_at_risk, production_impact]
+    severity: high
+    recommended_action: evaluate_alternative_supplier
+    route: production_planning
+    human_approval_required: true
+    rationale:
+      - "Delay exceeds 24h window"
+      - "Stock below safety threshold"
+      - "Affected SKU is in the master production schedule"
+
+  # High: stock at risk + material critical
+  - when_flags: [stock_at_risk, material_critical]
+    severity: high
+    recommended_action: expedite_or_reschedule
+    route: production_planning
+    human_approval_required: true
+    rationale:
+      - "Stock below safety threshold"
+      - "Material is critical for production"
+
+  # Medium: delay + stock at risk (no production impact)
+  - when_flags: [delay_significant, stock_at_risk]
+    severity: medium
+    recommended_action: expedite_or_reschedule
+    route: procurement
+    human_approval_required: true
+    rationale:
+      - "Delay exceeds 24h window"
+      - "Stock below safety threshold"
+
+  # Medium: delay + production impact (stock ok)
+  - when_flags: [delay_significant, production_impact]
+    severity: medium
+    recommended_action: escalate_to_planning
+    route: production_planning
+    human_approval_required: true
+    rationale:
+      - "Delay exceeds 24h window"
+      - "Affected SKU is in the master production schedule"
+
+  # Medium: material critical + delay (stock ok)
+  - when_flags: [material_critical, delay_significant]
+    severity: medium
+    recommended_action: expedite_or_reschedule
+    route: procurement
+    human_approval_required: true
+    rationale:
+      - "Material is critical for production"
+      - "Delay exceeds 24h window"
+
+  # Low: delay only
+  - when_flags: [delay_significant]
+    severity: low
+    recommended_action: monitor
+    route: procurement
+    human_approval_required: false
+    rationale:
+      - "Delay exceeds 24h window"
+
+  # Low: cold chain sensitive + short delay
+  - when_flags: [cold_chain_sensitive]
+    severity: low
+    recommended_action: monitor
+    route: logistics
+    human_approval_required: false
+    rationale:
+      - "Material requires cold chain — monitor temperature compliance"
+
+default:
+  severity: low
+  recommended_action: monitor
+  route: procurement
+  human_approval_required: false
+  rationale:
+    - "No critical conditions detected — routine monitoring"

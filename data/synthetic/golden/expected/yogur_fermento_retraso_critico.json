@@ -1,0 +1,52 @@
+{
+  "case": "yogur_fermento_retraso_critico",
+  "description": "Critical case: 48h delay on fermento_lactico, stock below safety threshold, SKUs in MPS",
+
+  "extract": {
+    "supplier_id": null,
+    "supplier_name_raw": "BioCultivos Cantábrico",
+    "material": null,
+    "material_raw": "fermento láctico",
+    "delay_hours": 48,
+    "reason": "avería en la cámara de frío",
+    "affected_skus": [],
+    "alternative_mentioned": false,
+    "alternative_cost_premium_pct": null,
+    "source_excerpt": "el envío de fermento láctico para los yogures sale con 48h de retraso"
+  },
+
+  "expected_triage": {
+    "incident_type": "supply_delay",
+    "affected_area": "production_planning",
+    "severity": "high",
+    "recommended_action": "evaluate_alternative_supplier",
+    "human_approval_required": true,
+    "fired_rules": [
+      "R_DELAY_OVER_24H",
+      "R_STOCK_BELOW_SAFETY",
+      "R_SKU_IN_MPS",
+      "R_MATERIAL_CRITICAL",
+      "R_COLD_CHAIN_MATERIAL",
+      "R_ALTERNATIVE_AVAILABLE"
+    ],
+    "active_flags": [
+      "delay_significant",
+      "stock_at_risk",
+      "production_impact",
+      "material_critical",
+      "cold_chain_sensitive",
+      "alternative_available"
+    ],
+    "matched_decision_row": 0,
+    "needs_more_info": false
+  },
+
+  "expected_context": {
+    "supplier_id": "SUP-FERM-01",
+    "material": "fermento_lactico",
+    "stock_days_remaining": 0.7,
+    "any_affected_sku_in_mps": true,
+    "alternative_supplier_available": true,
+    "is_valid": true
+  }
+}

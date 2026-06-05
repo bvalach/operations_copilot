@@ -1,0 +1,92 @@
+# Supplier Delay Triage — Rules
+# Lácteos Valdeleche (ficticio)
+#
+# Each rule evaluates a condition and sets flags.
+# Flags are then used by the decision table to determine severity, route and action.
+
+meta:
+  module: supplier_delay
+  version: 1
+  description: Triaje de retrasos de proveedor en Lácteos Valdeleche
+
+rules:
+  - id: R_DELAY_OVER_24H
+    description: Retraso supera la ventana de 24h
+    when:
+      - field: extract.delay_hours
+        op: ">"
+        value: 24
+    sets:
+      flags: [delay_significant]
+
+  - id: R_DELAY_OVER_48H
+    description: Retraso supera la ventana de 48h (crítico)
+    when:
+      - field: extract.delay_hours
+        op: ">"
+        value: 48
+    sets:
+      flags: [delay_critical]
+
+  - id: R_STOCK_BELOW_SAFETY
+    description: Stock por debajo del umbral de seguridad
+    when:
+      - field: stock_days_remaining
+        op: "<"
+        value_from: material_info.safety_stock_days
+    sets:
+      flags: [stock_at_risk]
+
+  - id: R_STOCK_CRITICAL
+    description: Stock por debajo de medio día de consumo
+    when:
+      - field: stock_days_remaining
+        op: "<"
+        value: 0.5
+    sets:
+      flags: [stock_critical]
+
+  - id: R_SKU_IN_MPS
+    description: Algún SKU afectado está en el plan maestro de producción
+    when:
+      - field: any_affected_sku_in_mps
+        op: "=="
+        value: true
+    sets:
+      flags: [production_impact]
+
+  - id: R_MATERIAL_CRITICAL
+    description: El material es crítico o de criticidad alta
+    when:
+      - field: material_info.criticality
+        op: "in"
+        value: [high, critical]
+    sets:
+      flags: [material_critical]
+
+  - id: R_COLD_CHAIN_MATERIAL
+    description: El material requiere cadena de frío
+    when:
+      - field: material_info.cold_chain
+        op: "=="
+        value: true
+    sets:
+      flags: [cold_chain_sensitive]
+
+  - id: R_ALTERNATIVE_AVAILABLE
+    description: Existe proveedor alternativo disponible
+    when:
+      - field: alternative_supplier_available
+        op: "=="
+        value: true
+    sets:
+      flags: [alternative_available]
+
+  - id: R_DELAY_EXCEEDS_LEAD_TIME
+    description: El retraso supera el lead time del material
+    when:
+      - field: extract.delay_hours
+        op: ">"
+        value_from: material_info.lead_time_days_hours
+    sets:
+      flags: [delay_exceeds_lead_time]

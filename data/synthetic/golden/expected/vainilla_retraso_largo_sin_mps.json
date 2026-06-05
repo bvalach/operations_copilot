@@ -1,0 +1,45 @@
+{
+  "case": "vainilla_retraso_largo_sin_mps",
+  "description": "Long delay on vainilla_extracto without stock risk, without MPS impact and without alternative supplier. It should remain low severity.",
+
+  "extract": {
+    "supplier_id": null,
+    "supplier_name_raw": "Esencias Naturales Europeas",
+    "material": null,
+    "material_raw": "extracto de vainilla natural",
+    "delay_hours": 72,
+    "reason": "incidencia en aduanas",
+    "affected_skus": [],
+    "alternative_mentioned": false,
+    "alternative_cost_premium_pct": null,
+    "source_excerpt": "extracto de vainilla natural llegará con 72h de retraso"
+  },
+
+  "expected_triage": {
+    "incident_type": "supply_delay",
+    "affected_area": "procurement",
+    "severity": "low",
+    "recommended_action": "monitor",
+    "human_approval_required": false,
+    "fired_rules": [
+      "R_DELAY_OVER_24H",
+      "R_DELAY_OVER_48H"
+    ],
+    "active_flags": [
+      "delay_significant",
+      "delay_critical"
+    ],
+    "matched_decision_row": 7,
+    "needs_more_info": false
+  },
+
+  "expected_context": {
+    "supplier_id": "SUP-VAIN-01",
+    "material": "vainilla_extracto",
+    "stock_days_remaining": 25.0,
+    "any_affected_sku_in_mps": false,
+    "alternative_supplier_available": false,
+    "alternative_cost_premium_pct": null,
+    "is_valid": true
+  }
+}

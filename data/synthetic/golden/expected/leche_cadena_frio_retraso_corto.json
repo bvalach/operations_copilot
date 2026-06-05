@@ -1,0 +1,49 @@
+{
+  "case": "leche_cadena_frio_retraso_corto",
+  "description": "Short delay on cold-chain critical material with stock above safety. It should trace cold-chain sensitivity without escalating severity.",
+
+  "extract": {
+    "supplier_id": null,
+    "supplier_name_raw": "Ganaderías Unidas de Asturias",
+    "material": null,
+    "material_raw": "leche cruda de recogida",
+    "delay_hours": 8,
+    "reason": "retraso de transporte con cadena de frío mantenida",
+    "affected_skus": [],
+    "alternative_mentioned": false,
+    "alternative_cost_premium_pct": null,
+    "source_excerpt": "leche cruda de recogida llegará con 8h de retraso"
+  },
+
+  "expected_triage": {
+    "incident_type": "supply_delay",
+    "affected_area": "logistics",
+    "severity": "low",
+    "recommended_action": "monitor",
+    "human_approval_required": false,
+    "fired_rules": [
+      "R_SKU_IN_MPS",
+      "R_MATERIAL_CRITICAL",
+      "R_COLD_CHAIN_MATERIAL",
+      "R_ALTERNATIVE_AVAILABLE"
+    ],
+    "active_flags": [
+      "production_impact",
+      "material_critical",
+      "cold_chain_sensitive",
+      "alternative_available"
+    ],
+    "matched_decision_row": 8,
+    "needs_more_info": false
+  },
+
+  "expected_context": {
+    "supplier_id": "SUP-LECHE-01",
+    "material": "leche_cruda",
+    "stock_days_remaining": 1.5,
+    "any_affected_sku_in_mps": true,
+    "alternative_supplier_available": true,
+    "alternative_cost_premium_pct": 5,
+    "is_valid": true
+  }
+}

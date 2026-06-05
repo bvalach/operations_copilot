@@ -1,0 +1,72 @@
+# Catálogo de SKUs — Lácteos Valdeleche (ficticio)
+# Tres familias: leche, yogures, postres
+
+- sku: YOG-NAT-125
+  name: Yogur natural 125g x4
+  family: yogures
+  shelf_life_days: 24
+  cold_chain: true
+  in_mps: true
+
+- sku: YOG-GRI-125
+  name: Yogur griego 125g x4
+  family: yogures
+  shelf_life_days: 21
+  cold_chain: true
+  in_mps: true
+
+- sku: YOG-FRU-125
+  name: Yogur de frutas 125g x4
+  family: yogures
+  shelf_life_days: 24
+  cold_chain: true
+  in_mps: false
+
+- sku: KEF-NAT-500
+  name: Kéfir natural 500ml
+  family: yogures
+  shelf_life_days: 21
+  cold_chain: true
+  in_mps: false
+
+- sku: LEC-UHT-1L
+  name: Leche entera UHT 1L
+  family: leche
+  shelf_life_days: 180
+  cold_chain: false
+  in_mps: true
+
+- sku: LEC-FRE-1L
+  name: Leche fresca entera 1L
+  family: leche
+  shelf_life_days: 10
+  cold_chain: true
+  in_mps: true
+
+- sku: NAT-MON-200
+  name: Nata para montar 200ml
+  family: leche
+  shelf_life_days: 30
+  cold_chain: true
+  in_mps: false
+
+- sku: FLA-VAI-100
+  name: Flan de vainilla 100g x6
+  family: postres
+  shelf_life_days: 22
+  cold_chain: true
+  in_mps: false
+
+- sku: ARR-LEC-150
+  name: Arroz con leche 150g
+  family: postres
+  shelf_life_days: 18
+  cold_chain: true
+  in_mps: true
+
+- sku: NAT-CHO-100
+  name: Natillas de chocolate 100g x4
+  family: postres
+  shelf_life_days: 25
+  cold_chain: true
+  in_mps: false

@@ -1,0 +1,42 @@
+{
+  "case": "material_desconocido_retraso",
+  "description": "Unknown material should block the case as needs_more_info before decision rules run.",
+
+  "extract": {
+    "supplier_id": null,
+    "supplier_name_raw": "BioCultivos Cantábrico",
+    "material": null,
+    "material_raw": "coagulante experimental XZ-9",
+    "delay_hours": 36,
+    "reason": "problema de transporte",
+    "affected_skus": [],
+    "alternative_mentioned": false,
+    "alternative_cost_premium_pct": null,
+    "source_excerpt": "coagulante experimental XZ-9 tendrá un retraso estimado de 36h"
+  },
+
+  "expected_triage": {
+    "incident_type": "supply_delay",
+    "affected_area": "procurement",
+    "severity": "low",
+    "recommended_action": "monitor",
+    "human_approval_required": true,
+    "fired_rules": [],
+    "active_flags": [],
+    "matched_decision_row": -1,
+    "needs_more_info": true
+  },
+
+  "expected_context": {
+    "supplier_id": "SUP-FERM-01",
+    "material": null,
+    "stock_days_remaining": null,
+    "any_affected_sku_in_mps": false,
+    "alternative_supplier_available": true,
+    "alternative_cost_premium_pct": 12,
+    "is_valid": false,
+    "validation_errors_contains": [
+      "Material not recognized"
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+# Catálogo de proveedores — Lácteos Valdeleche (ficticio)
+
+- supplier_id: SUP-FERM-01
+  name: BioCultivos Cantábrico
+  supplies: [fermento_lactico]
+  has_alternative: SUP-FERM-02
+
+- supplier_id: SUP-FERM-02
+  name: Fermentos del Norte
+  supplies: [fermento_lactico]
+  has_alternative: SUP-FERM-01
+  cost_premium_pct: 12
+
+- supplier_id: SUP-LECHE-01
+  name: Ganaderías Unidas de Asturias
+  supplies: [leche_cruda]
+  has_alternative: SUP-LECHE-02
+
+- supplier_id: SUP-LECHE-02
+  name: Central Lechera del Cantábrico
+  supplies: [leche_cruda]
+  has_alternative: SUP-LECHE-01
+  cost_premium_pct: 5
+
+- supplier_id: SUP-ENV-01
+  name: Envases del Cantábrico
+  supplies: [envase_pet_1l, envase_ceramica_125]
+  has_alternative: null
+
+- supplier_id: SUP-NATA-01
+  name: Lácteos Industriales del Norte
+  supplies: [nata_liquida]
+  has_alternative: SUP-NATA-02
+
+- supplier_id: SUP-NATA-02
+  name: Derivados Lácteos Asturianos
+  supplies: [nata_liquida]
+  has_alternative: SUP-NATA-01
+  cost_premium_pct: 8
+
+- supplier_id: SUP-AZUCAR-01
+  name: Azucarera Ibérica
+  supplies: [azucar]
+  has_alternative: null
+
+- supplier_id: SUP-VAIN-01
+  name: Esencias Naturales Europeas
+  supplies: [vainilla_extracto]
+  has_alternative: null

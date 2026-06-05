@@ -1,0 +1,51 @@
+{
+  "case": "nata_proveedor_alternativo_coste",
+  "description": "Delay with stock below safety, critical material and catalog alternative supplier with cost premium.",
+
+  "extract": {
+    "supplier_id": null,
+    "supplier_name_raw": "Lácteos Industriales del Norte",
+    "material": null,
+    "material_raw": "nata líquida a granel",
+    "delay_hours": 30,
+    "reason": "avería de pasteurización",
+    "affected_skus": [],
+    "alternative_mentioned": true,
+    "alternative_cost_premium_pct": 8,
+    "source_excerpt": "retraso de 30h en la nata líquida a granel"
+  },
+
+  "expected_triage": {
+    "incident_type": "supply_delay",
+    "affected_area": "production_planning",
+    "severity": "high",
+    "recommended_action": "expedite_or_reschedule",
+    "human_approval_required": true,
+    "fired_rules": [
+      "R_DELAY_OVER_24H",
+      "R_STOCK_BELOW_SAFETY",
+      "R_MATERIAL_CRITICAL",
+      "R_COLD_CHAIN_MATERIAL",
+      "R_ALTERNATIVE_AVAILABLE"
+    ],
+    "active_flags": [
+      "delay_significant",
+      "stock_at_risk",
+      "material_critical",
+      "cold_chain_sensitive",
+      "alternative_available"
+    ],
+    "matched_decision_row": 3,
+    "needs_more_info": false
+  },
+
+  "expected_context": {
+    "supplier_id": "SUP-NATA-01",
+    "material": "nata_liquida",
+    "stock_days_remaining": 1.0,
+    "any_affected_sku_in_mps": false,
+    "alternative_supplier_available": true,
+    "alternative_cost_premium_pct": 8,
+    "is_valid": true
+  }
+}

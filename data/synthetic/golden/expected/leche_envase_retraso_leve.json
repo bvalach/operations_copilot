@@ -1,0 +1,42 @@
+{
+  "case": "leche_envase_retraso_leve",
+  "description": "Low severity: 6h delay on envase_pet_1l with stock well above safety. The material is used in SKUs present in MPS, but no actionable escalation is needed.",
+
+  "extract": {
+    "supplier_id": null,
+    "supplier_name_raw": "Envases del Cantábrico",
+    "material": null,
+    "material_raw": "botellas PET 1L",
+    "delay_hours": 6,
+    "reason": "problema logístico menor",
+    "affected_skus": [],
+    "alternative_mentioned": false,
+    "alternative_cost_premium_pct": null,
+    "source_excerpt": "el pedido de botellas PET 1L sufrirá un retraso aproximado de 6 horas"
+  },
+
+  "expected_triage": {
+    "incident_type": "supply_delay",
+    "affected_area": "procurement",
+    "severity": "low",
+    "recommended_action": "monitor",
+    "human_approval_required": false,
+    "fired_rules": [
+      "R_SKU_IN_MPS"
+    ],
+    "active_flags": [
+      "production_impact"
+    ],
+    "matched_decision_row": -1,
+    "needs_more_info": false
+  },
+
+  "expected_context": {
+    "supplier_id": "SUP-ENV-01",
+    "material": "envase_pet_1l",
+    "stock_days_remaining": 15.0,
+    "any_affected_sku_in_mps": true,
+    "alternative_supplier_available": false,
+    "is_valid": true
+  }
+}

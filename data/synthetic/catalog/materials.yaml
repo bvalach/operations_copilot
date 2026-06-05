@@ -1,0 +1,58 @@
+# Catálogo de materiales / insumos — Lácteos Valdeleche (ficticio)
+# Lo que compramos a proveedores y que puede llegar tarde
+
+- material: fermento_lactico
+  name: Fermento láctico (cultivos para yogur)
+  used_in: [YOG-NAT-125, YOG-GRI-125, YOG-FRU-125, KEF-NAT-500]
+  cold_chain: true
+  lead_time_days: 3
+  safety_stock_days: 2
+  criticality: high
+
+- material: leche_cruda
+  name: Leche cruda de recogida
+  used_in: [LEC-UHT-1L, LEC-FRE-1L, YOG-NAT-125, YOG-GRI-125, FLA-VAI-100, ARR-LEC-150, NAT-CHO-100, NAT-MON-200]
+  cold_chain: true
+  lead_time_days: 1
+  safety_stock_days: 1
+  criticality: critical
+
+- material: envase_pet_1l
+  name: Botella PET 1L
+  used_in: [LEC-UHT-1L, LEC-FRE-1L]
+  cold_chain: false
+  lead_time_days: 7
+  safety_stock_days: 10
+  criticality: medium
+
+- material: envase_ceramica_125
+  name: Envase cerámico 125ml
+  used_in: [YOG-NAT-125, YOG-GRI-125, YOG-FRU-125]
+  cold_chain: false
+  lead_time_days: 5
+  safety_stock_days: 7
+  criticality: medium
+
+- material: nata_liquida
+  name: Nata líquida a granel
+  used_in: [NAT-MON-200, NAT-CHO-100]
+  cold_chain: true
+  lead_time_days: 2
+  safety_stock_days: 2
+  criticality: high
+
+- material: azucar
+  name: Azúcar
+  used_in: [YOG-FRU-125, FLA-VAI-100, ARR-LEC-150, NAT-CHO-100]
+  cold_chain: false
+  lead_time_days: 5
+  safety_stock_days: 14
+  criticality: low
+
+- material: vainilla_extracto
+  name: Extracto de vainilla natural
+  used_in: [FLA-VAI-100]
+  cold_chain: false
+  lead_time_days: 14
+  safety_stock_days: 21
+  criticality: medium
