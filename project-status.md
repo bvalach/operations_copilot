@@ -22,19 +22,20 @@ problemas concretos de ejecución y trazabilidad documental.
 - Datos sintéticos y golden set: `data/synthetic/`.
 - Tests: `tests/`.
 
-Nota operativa: el directorio actual no está inicializado como repositorio git,
-por lo que no hay diff de control de versiones disponible desde este árbol.
+Nota operativa: el directorio ya está inicializado como repositorio git
+independiente. Existe un commit inicial y `.gitignore` excluye artefactos
+generados.
 
 ## Estado funcional
 
 - `Supplier Delay Triage`: funcional como módulo de referencia.
-- Evaluación golden set: funcional con 3 casos sintéticos.
+- Evaluación golden set: funcional con 8 casos sintéticos.
 - CLI `evaluate`: funcional.
 - CLI `triage`: funcional para casos bajo `data/synthetic/golden/cases/` con
   fixture esperado correspondiente.
-- TUI: declarada como futura capa de demo; no implementada todavía.
-- Integración LLM real: definida por protocolos y clases Claude, pero no
-  verificada en esta revisión porque depende de credenciales externas.
+- TUI: fuera del alcance público hasta implementarla.
+- Integración LLM real: definida por protocolos y clases Claude; la capa de
+  parsing está cubierta con clientes mock, sin llamadas reales a red.
 
 ## Hallazgos corregidos
 
@@ -61,12 +62,36 @@ por lo que no hay diff de control de versiones disponible desde este árbol.
    El README decía que la implementación vendría después. Se actualizó a
    "prototipo funcional de referencia" y se corrigieron comandos de quickstart.
    `docs/EVALUATION.md` también se ajustó para distinguir el golden set actual
-   de 3 casos del objetivo futuro de 15-20.
+   del objetivo futuro de 15-20 casos.
 
 5. Descripciones inconsistentes en fixtures
 
    Dos descripciones del golden set no reflejaban exactamente los datos y flags
    actuales. Se corrigieron sin cambiar la lógica esperada.
+
+6. Golden set ampliado
+
+   El golden set pasó de 3 a 8 casos. Ahora cubre retraso largo sin MPS,
+   material desconocido, múltiples materiales ambiguos, cadena de frío,
+   proveedor alternativo con sobrecoste, caso crítico completo, caso leve y
+   falta de información.
+
+7. Pruebas de capas Claude sin red
+
+   Se añadieron pruebas específicas para `ClaudeExtractor` y `ClaudeExplainer`
+   usando clientes falsos. Cubren tool use, respuesta sin tool use, JSON válido
+   y fallback cuando el texto no es JSON.
+
+8. TUI retirada de la promesa pública
+
+   La documentación pública queda centrada en core + CLI + golden set. La TUI se
+   mantiene sólo como posible mejora futura, no como entrega actual.
+
+9. Git e higiene de artefactos
+
+   Se inicializó git, se creó `.gitignore`, se limpió `.pytest_cache` y se
+   eliminaron `__pycache__`/`.pyc` generados fuera de `.venv`. Commit inicial:
+   `b08d3ed` (`Initial auditable triage prototype`).
 
 ## Verificación ejecutada
 
@@ -81,28 +106,23 @@ Comandos ejecutados correctamente:
 
 Resultado:
 
-- Tests: 41 passed.
-- Golden set: 3/3 casos passed.
+- Tests: 47 passed.
+- Golden set: 8/8 casos passed.
 - CLI de triaje: genera JSON completo con contexto, decisión, trazabilidad y
   borradores mock.
 - Compilación Python: sin errores de sintaxis en `core`, `cli` y `tests`.
 
 ## Riesgos y pendientes
 
-- Ampliar el golden set hasta cubrir los caminos documentados: retrasos largos
-  sin MPS, materiales desconocidos, múltiples materiales, cadena de frío,
-  proveedor alternativo y reglas YAML inválidas.
-- Añadir pruebas específicas de `ClaudeExtractor` y `ClaudeExplainer` con mocks
-  de cliente, sin llamadas reales a red.
-- Decidir si la TUI sigue dentro del alcance de portfolio o si conviene
-  retirarla de la promesa pública hasta implementarla.
-- Añadir control de versiones git si este directorio va a mantenerse como repo
-  independiente.
-- Valorar limpieza de artefactos generados (`__pycache__`, `.pytest_cache`) si
-  se inicializa el repositorio.
+- Ampliar de 8 a 15-20 casos para alcanzar el objetivo cuantitativo completo del
+  portfolio.
+- Añadir una ruta `--live` explícita si se quiere validar el extractor contra un
+  LLM real puntualmente.
+- Implementar TUI sólo si aporta una demo real, no como placeholder.
+- Añadir remoto git cuando se decida dónde publicar el repositorio.
 
 ## Criterio de siguiente iteración
 
-La siguiente mejora con más retorno sería ampliar el golden set antes de añadir
-pantallas: refuerza la promesa central del proyecto, que no es la interfaz sino
-la trazabilidad y reproducibilidad del triaje.
+La siguiente mejora con más retorno sigue siendo ampliar el golden set hasta
+15-20 casos y convertir el reporte de evaluación en una salida resumida para
+portfolio.

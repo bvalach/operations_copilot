@@ -11,7 +11,7 @@ el golden set.
 
 Un conjunto de **casos sintéticos** (email de entrada) con su **salida esperada**
 anotada a mano. El harness ejecuta el pipeline sobre cada caso y compara. El
-prototipo actual incluye 3 casos; el objetivo de portfolio es ampliarlo hasta
+prototipo actual incluye 8 casos; el objetivo de portfolio es ampliarlo hasta
 unos 15-20 casos que cubran todos los caminos relevantes.
 
 ```
@@ -20,6 +20,11 @@ data/synthetic/golden/
 │   ├── yogur_fermento_retraso_critico.txt
 │   ├── leche_envase_retraso_leve.txt
 │   ├── nata_falta_info.txt
+│   ├── vainilla_retraso_largo_sin_mps.txt
+│   ├── material_desconocido_retraso.txt
+│   ├── materiales_multiples_ambiguo.txt
+│   ├── leche_cadena_frio_retraso_corto.txt
+│   ├── nata_proveedor_alternativo_coste.txt
 │   └── ...
 └── expected/
     ├── yogur_fermento_retraso_critico.json
@@ -95,17 +100,17 @@ El golden set se diseña para cubrir los **caminos**, no solo el caso feliz:
 
 | Caso | Qué prueba |
 |------|------------|
-| Fermento, retraso 48h, stock bajo, en MPS | camino crítico completo (severity high) |
-| Envase PET, retraso 6h, stock alto | camino leve (severity low, monitor) |
-| Leche cruda, retraso 12h, en MPS | medio; material crítico pero stock ok |
-| Email sin indicar horas de retraso | `needs_more_info` (falta campo obligatorio) |
-| Material no reconocido | normalización falla → alerta + revisión |
-| Retraso largo pero SKU no en MPS | falso positivo de criticidad evitado |
-| Proveedor con alternativo más caro | acción `evaluate_alternative_supplier` |
-| Email ambiguo / dos materiales | extracción múltiple |
-| Material crítico con retraso corto y stock bajo | criticidad por material, no sólo por horas |
-| Cadena de frío afectada | flag `cold_chain_sensitive` trazado |
-| Extract válido pero regla YAML inválida | linter de reglas falla antes de ejecutar |
+| Fermento, retraso 48h, stock bajo, en MPS | cubierto: camino crítico completo (severity high) |
+| Envase PET, retraso 6h, stock alto | cubierto: camino leve (severity low, monitor) |
+| Leche cruda, retraso corto, en MPS | cubierto: material crítico con cadena de frío y stock ok |
+| Email sin indicar horas de retraso | cubierto: `needs_more_info` por evidencia insuficiente |
+| Material no reconocido | cubierto: normalización falla → revisión manual |
+| Retraso largo pero SKU no en MPS | cubierto: falso positivo de criticidad evitado |
+| Proveedor con alternativo más caro | cubierto: alternativa de catálogo y sobrecoste trazado |
+| Email ambiguo / dos materiales | cubierto: bloqueo por ambigüedad en schema de un material |
+| Material crítico con retraso corto y stock bajo | pendiente: camino específico adicional |
+| Cadena de frío afectada | cubierto: flag `cold_chain_sensitive` trazado |
+| Extract válido pero regla YAML inválida | cubierto en tests de configuración, no como caso de email |
 
 ## 5. Lo que se puede afirmar al final
 
